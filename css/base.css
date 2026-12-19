@@ -1,0 +1,95 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+    margin: 0;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+
+}
+
+button {
+    cursor: pointer;
+}
+
+code,
+pre {
+    font-family: var(--font-mono);
+
+}
+
+code {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 0.9em;
+    color: var(--accent-text);
+
+}
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+
+
+}
+
+.muted-text {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/*sleeeeky scrollbar*/
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-subtle);
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--border-strong);
+}
