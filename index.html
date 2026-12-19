@@ -5,6 +5,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BenchKit - Offline Dev Workbench</title>
+    <meta name="description" content="Offline-first 3-pane developer workbench for reusable commands, templates, runbooks, and dev utilities" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0f1117" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233b82f6'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='monospace' font-weight='700' font-size='15'%3EBK%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="./css/tokens.css" />
     <link rel="stylesheet" href="./css/base.css" />
     <link rel="stylesheet" href="./css/layout.css" />
@@ -21,8 +25,8 @@
                     <span class="brand-mark" aria-hidden="true">BK</span>
                     <span class="brand-name">BenchKit</span>
                 </div>
-                <button type="button" class="btn btn-ghost btn-sm" id="btn-palette" title="Quick search (Ctrl+K)">
-                    Ctrl+K
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-palette" title="open command palette (Ctrl+K)">
+                    <kbd>Ctrl+K</kbd>
                 </button>
             </div>
 
@@ -32,11 +36,11 @@
                 </button>
             </div>
 
-            <nav class="sidebar-nav" aria-label="primary views">
+            <nav class="sidebar-nav" aria-label="Primary views">
                 <p class="sidebar-section-title">Workspace</p>
                 <ul class="nav-list" id="primary-nav">
                     <li>
-                        <button type="button" class="nav-item active" data-view="all">
+                        <button type="button" class="nav-item active" data-view="all" aria-current="page">
                             <span>All Snippets</span>
                             <span class="badge" id="count-all">0</span>
                         </button>
@@ -60,10 +64,8 @@
                     </li>
                 </ul>
 
-                <p class="sidebar-section-title">Collection</p>
-                <ul class="nav-list" id="collections-list">
-
-                </ul>
+                <p class="sidebar-section-title">Collections</p>
+                <ul class="nav-list" id="collections-list"></ul>
             </nav>
 
             <div class="sidebar-footer">
@@ -71,19 +73,23 @@
                     Backup / Import
                 </button>
                 <button type="button" class="btn btn-ghost btn-sm" id="btn-theme-toggle"
-                    title="Toggle light/dark theme">
+                    title="Toggle light or dark theme" aria-label="Toggle light or dark theme" aria-pressed="false">
                     Light
                 </button>
             </div>
         </aside>
 
-        <section class="list-pane" id="list-pane" aria-label="snippets list">
+        <section class="list-pane" id="list-pane" aria-label="Snippets list">
             <div class="list-header">
-                <input type="search" class="input" id="search-input" placeholder="Search title, tag, or code..."
-                    autocomplete="off" />
+                <div class="search-box">
+                    <input type="search" class="input search-input" id="search-input"
+                        placeholder="Search title, tag, or code... (/)" autocomplete="off" aria-label="Search snippets" />
+                    <button type="button" class="search-clear" id="btn-clear-search"
+                        aria-label="Clear search" title="Clear search" hidden>&times;</button>
+                </div>
                 <div class="list-toolbar">
                     <span class="muted-text" id="list-count">0 snippets</span>
-                    <select class="select select-sm" id="sort-select" aria-label="sort snippets">
+                    <select class="select select-sm" id="sort-select" aria-label="Sort snippets">
                         <option value="updated">Recently Updated</option>
                         <option value="copies">Most Copied</option>
                         <option value="title">Title (A-Z)</option>
@@ -91,9 +97,11 @@
                 </div>
             </div>
 
-            <div class="snippet-list" id="snippet-list" role="list">
-
+            <div class="snippet-list" id="snippet-list" role="list"></div>
+            <div class="list-empty muted-text" id="list-empty" hidden>
+                <p>No snippets match your filter.</p>
             </div>
+
         </section>
 
         <main class="main-pane" id="main-pane">
@@ -105,19 +113,25 @@
                         Use <code>{{variable}}</code> inside any command to turn it into a fillable template.
                     </p>
                     <button type="button" class="btn btn-primary" id="btn-empty-new">
-                        +Create Snippet
+                        + Create Snippet
                     </button>
+                    <div class="shortcut-hints muted-text">
+                        <span><kbd>Ctrl+K</kbd> Palette</span>
+                        <span><kbd>/</kbd> Search</span>
+                        <span><kbd>Ctrl+S</kbd> Save</span>
+                    </div>
                 </div>
 
                 <form class="editor-form" id="snippet-form" hidden>
                     <div class="editor-topbar">
                         <input type="text" class="input title-input" id="input-title" placeholder="Snippet title..."
-                            required />
+                            aria-label="Snippet title" autocomplete="off" required />
                         <div class="editor-actions">
-                            <button type="button" class="btn btn-secondary" id="btn-copy">Copy</button>
-                            <button type="button" class="btn btn-ghost" id="btn-pin">Pin</button>
-                            <button type="submit" class="btn btn-primary" id="btn-save">Save</button>
-                            <button type="button" class="btn btn-danger" id="btn-delete">Delete</button>
+                            <button type="button" class="btn btn-secondary" id="btn-copy" title="Copy raw snippet">Copy</button>
+                            <button type="button" class="btn btn-ghost" id="btn-duplicate" title="Duplicate snippet">Duplicate</button>
+                            <button type="button" class="btn btn-ghost" id="btn-pin" aria-pressed="false" title="Pin snippet to top">Pin</button>
+                            <button type="submit" class="btn btn-primary" id="btn-save" title="Save changes (Ctrl+S)">Save</button>
+                            <button type="button" class="btn btn-danger" id="btn-delete" title="Delete snippet">Delete</button>
                         </div>
                     </div>
 
@@ -136,6 +150,11 @@
                                 <option value="bash">Bash</option>
                                 <option value="cmd">CMD</option>
                                 <option value="javascript">JavaScript</option>
+                                <option value="typescript">TypeScript</option>
+                                <option value="html">HTML</option>
+                                <option value="css">CSS</option>
+                                <option value="yaml">YAML</option>
+                                <option value="dockerfile">Dockerfile</option>
                                 <option value="python">Python</option>
                                 <option value="sql">SQL</option>
                                 <option value="json">JSON</option>
@@ -150,15 +169,27 @@
                     </div>
 
                     <label class="field code-field">
-                        <span class="field-label">Command / Code</span>
+                        <span class="field-label-row">
+                            <span class="field-label">Command / Code</span>
+                            <span class="muted-text code-metrics" id="code-metrics">0 lines &middot; 0 chars</span>
+                        </span>
                         <textarea class="textarea code-input" id="input-code" rows="10" spellcheck="false"
+                            autocapitalize="off" autocorrect="off"
                             placeholder="Write your command or snippet here. Example: git commit -m &quot;{{message}}&quot;"></textarea>
                     </label>
 
+                    <label class="field">
+                        <span class="field-label">Notes / Usage (optional)</span>
+                        <textarea class="textarea notes-input" id="input-notes" rows="2"
+                            placeholder="What does this do? Any caveats or flags to remember..."></textarea>
+                    </label>
 
                     <div class="builder-panel" id="builder-panel" hidden>
                         <div class="builder-header">
-                            <h3>Command Builder</h3>
+                            <div class="builder-title-group">
+                                <h3>Command Builder</h3>
+                                <span class="badge" id="builder-count">0 vars</span>
+                            </div>
                             <button type="button" class="btn btn-primary btn-sm" id="btn-copy-rendered">
                                 Copy Rendered
                             </button>
@@ -168,47 +199,43 @@
                     </div>
 
                     <div class="editor-footer">
-                        <span class="muted-text" id="editor-stats">Copied 0 times</span>
+                        <div class="editor-footer-left">
+                            <span class="muted-text" id="editor-stats">Copied 0 times</span>
+                            <span class="status-pill" id="editor-dirty" hidden>Unsaved changes</span>
+                        </div>
                         <span class="muted-text" id="editor-updated">Not saved yet</span>
                     </div>
                 </form>
-            </section>
-
-            <section class="workspace-panel" id="runbooks-view" aria-label="Runbooks" hidden>
 
             </section>
 
-            <section class="workspace-panel" id="devtools-view" aria-label="Developer tools" hidden>
+            <section class="workspace-panel" id="runbooks-view" aria-label="Runbooks" hidden></section>
 
-            </section>
+            <section class="workspace-panel" id="devtools-view" aria-label="Developer tools" hidden></section>
         </main>
     </div>
 
-
-
     <div class="modal-backdrop" id="palette-modal" hidden>
-        <div class="modal palette-modal" role="dialog" aria-modal="true" aria-label="command palette">
+        <div class="modal palette-modal" role="dialog" aria-modal="true" aria-label="Command palette">
             <input type="search" class="input palette-input" id="palette-input"
-                placeholder="Jump to snippet, runbook, or tool..." autocomplete="off" />
-            <ul class="palette-results" id="palette-results"></ul>
+                placeholder="Jump to snippet, runbook, or tool..." autocomplete="off"
+                aria-label="Search command palette" />
+            <ul class="palette-results" id="palette-results" role="listbox" aria-label="Command palette results"></ul>
             <div class="palette-hint muted-text">
-                <span>Enter to open</span>
-                <span>Esc to close</span>
+                <span><kbd>&uarr;&darr;</kbd> Navigate</span>
+                <span><kbd>Enter</kbd> Open</span>
+                <span><kbd>Esc</kbd> Close</span>
             </div>
         </div>
     </div>
 
-
-
     <div class="modal-backdrop" id="export-modal" hidden>
-        <div class="modal" role="dialog" aria-modal="true" aria-label="Backup and import">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
             <div class="modal-header">
-                <h2>Backup &amp; Import Vault</h2>
-                <button type="button" class="btn btn-ghost btn-sm" id="btn-close-export">Close</button>
+                <h2 id="export-modal-title">Backup &amp; Import Vault</h2>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-close-export" aria-label="Close backup modal">Close</button>
             </div>
-            <div class="modal-body" id="export-modal-body">
-
-            </div>
+            <div class="modal-body" id="export-modal-body"></div>
         </div>
     </div>
 
