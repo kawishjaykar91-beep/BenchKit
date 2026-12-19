@@ -2,7 +2,7 @@
 .brand-mark {padding:  4px 7px; border-radius: var(--radius-sm); background: var(--accent); color: #fff; font-family: var(--font-mono); font-size: 12px; font-weight: 700;}
 .brand-name {font-size: 15px; font-weight: 700;}
 
-.btn {padding: 7px 12pc; border-radius: var(--radius-sm); border: 1px solid transparent; font-size: 13px; font-weight: 500;}
+.btn {padding: 7px 12px; border-radius: var(--radius-sm); border: 1px solid transparent; font-size: 13px; font-weight: 500;}
 .btn-sm {padding: 4px 9px; font-size: 12px;}
 .btn-block {width: 100%;}
 .btn-primary {background: var(--accent); color: #fff;}
