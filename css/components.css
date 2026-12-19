@@ -1,0 +1,18 @@
+.brand {display: flex; align-items: center; gap: 10px;}
+.brand-mark {padding:  4px 7px; border-radius: var(--radius-sm); background: var(--accent); color: #fff; font-family: var(--font-mono); font-size: 12px; font-weight: 700;}
+.brand-name {font-size: 15px; font-weight: 700;}
+
+.btn {padding: 7px 12pc; border-radius: var(--radius-sm); border: 1px solid transparent; font-size: 13px; font-weight: 500;}
+.btn-sm {padding: 4px 9px; font-size: 12px;}
+.btn-block {width: 100%;}
+.btn-primary {background: var(--accent); color: #fff;}
+.btn-secondary {background: var(--bg-surface); border-color: var(--border-subtle);}
+.btn-ghost {background: transparent; color: var(--text-secondary);}
+
+.sidebar-section-title {padding: 8px 10px 6px; font-size: 11px; text-transform: uppercase; color: var(--text-muted);}
+.nav-item {width: 100%; display: flex; justify-content: space-between; padding: 7px 10px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary);}
+.nav-item.active {background: var(--accent-soft); color: var(--accent-text); font-weight: 600;}
+.badge {padding: 1px 6px; border-radius: 999px; background: var(--bg-surface); font-size: 11px;}
+
+.input, .select {width: 100%; padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-input); }
+.select-sm {width: auto; padding: 4px 8px; font-size: 12px; }
