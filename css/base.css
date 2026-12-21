@@ -19,17 +19,27 @@ body {
     font-size: 14px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+::selection {
+    background-color: var(--accent-soft);
+    color: var(--text-primary);
 }
 
 h1,
 h2,
 h3,
 p,
-ul {
+ul,
+ol,
+pre {
     margin: 0;
 }
 
-ul {
+ul,
+ol {
     padding: 0;
     list-style: none;
 
@@ -48,8 +58,28 @@ button {
     cursor: pointer;
 }
 
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+}
+
+/*for hiding browser's built in search clear button for custom btnclearsearch*/
+input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+
+
+}
+
+
 code,
-pre {
+pre,
+kbd {
     font-family: var(--font-mono);
 
 }
@@ -63,6 +93,26 @@ code {
     color: var(--accent-text);
 
 }
+
+pre code {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: inherit;
+}
+
+kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+    background-color: var(--bg-kbd);
+    border: 1px solid var(--border-strong);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+}
+
 :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -87,9 +137,29 @@ code {
 }
 ::-webkit-scrollbar-thumb {
     background: var(--border-subtle);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
 }
 
 ::-webkit-scrollbar-thumb:hover {
     background: var(--border-strong);
+}
+
+/*firefox fallback*/
+@supports not selector(::-webkit-scrollbar) {
+    *{
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-subtle) transparent;
+    }
+}
+
+/*os reduced motion accesibilitty setting*/
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
 }
